@@ -1,0 +1,372 @@
+1
+00:00:00,450 --> 00:00:07,864
+Compliance teams answer the same KYC and due-diligence questionnaires again and again.
+
+2
+00:00:07,914 --> 00:00:11,231
+They copy facts from policies by hand.
+
+3
+00:00:11,281 --> 00:00:16,540
+Precedent drafts each answer from the company's own approved documents.
+
+4
+00:00:16,590 --> 00:00:21,977
+Every answer cites its source: the document, the section and the page.
+
+5
+00:00:22,027 --> 00:00:26,112
+When the documents do not contain the answer, it says so.
+
+6
+00:00:26,162 --> 00:00:32,717
+A person approves every answer, and everything runs on the company's own machine.
+
+7
+00:00:33,217 --> 00:00:35,341
+Here is how it works.
+
+8
+00:00:35,391 --> 00:00:41,761
+The approved documents are split into sections and indexed, by keywords and by meaning.
+
+9
+00:00:41,811 --> 00:00:46,154
+For each question, the system finds the best passages.
+
+10
+00:00:46,204 --> 00:00:51,442
+Restricted documents are removed first, based on the user's role.
+
+11
+00:00:51,492 --> 00:00:57,414
+A local AI model writes the answer only from these passages, and cites them.
+
+12
+00:00:57,464 --> 00:01:01,679
+A second check compares the answer with the cited text.
+
+13
+00:01:01,729 --> 00:01:07,517
+Then a person approves, edits or rejects it, and every step is recorded.
+
+14
+00:01:08,017 --> 00:01:16,419
+The app has one sign-in page and four demo roles: a preparer, two approvers and an administrator.
+
+15
+00:01:18,957 --> 00:01:22,879
+I sign in as the administrator.
+
+16
+00:01:26,117 --> 00:01:33,321
+No real documents were provided, so the app generates a complete, fictional input set.
+
+17
+00:01:33,371 --> 00:01:41,899
+It has a company profile, 5 policies and procedures, and a 15-question KYC questionnaire.
+
+18
+00:01:41,949 --> 00:01:48,367
+It also has 5 approved answers, and an answer key to measure accuracy.
+
+19
+00:01:49,050 --> 00:01:54,445
+Here are the questionnaire, the approved answers, and the answer key.
+
+20
+00:01:55,313 --> 00:02:01,348
+The answer key gives the expected section and facts for every question.
+
+21
+00:02:02,917 --> 00:02:08,247
+Loading the set reads every PDF, page by page.
+
+22
+00:02:10,324 --> 00:02:15,527
+Each document is split at its numbered sections, and indexed.
+
+23
+00:02:17,604 --> 00:02:27,073
+The log shows 6 documents and 60 passages, each with its classification: public, internal or restricted.
+
+24
+00:02:29,850 --> 00:02:37,634
+The Documents page lists every document, with its version, approval date and classification.
+
+25
+00:02:42,199 --> 00:02:50,751
+Below, you can see how one document was split: one passage per numbered section, with its page and length.
+
+26
+00:02:56,017 --> 00:03:02,298
+Here I search with a typical question: does the company perform sanctions screening?
+
+27
+00:03:02,348 --> 00:03:05,850
+Each passage shows its relevance score.
+
+28
+00:03:06,350 --> 00:03:10,358
+Now I sign in as Anna, a preparer.
+
+29
+00:03:14,326 --> 00:03:19,507
+The restricted audit report is not available to her role.
+
+30
+00:03:23,475 --> 00:03:29,382
+It is removed before the search, so it can never appear in her answers.
+
+31
+00:03:34,050 --> 00:03:38,159
+Anna drafts all 15 answers with one click.
+
+32
+00:03:38,209 --> 00:03:44,237
+For each question, the system finds the passages, writes the answer, and checks it.
+
+33
+00:03:44,287 --> 00:03:50,417
+The whole questionnaire took 72 seconds, about 5 seconds per question.
+
+34
+00:03:50,917 --> 00:03:59,618
+The Review page shows the expected output: question, draft answer, source, confidence and review status.
+
+35
+00:04:01,687 --> 00:04:07,381
+13 answers are ready for review. Two need more information.
+
+36
+00:04:10,150 --> 00:04:14,577
+Question 5: how do you handle a confirmed sanctions hit?
+
+37
+00:04:14,627 --> 00:04:24,345
+The answer: the assets are frozen immediately, the RC is informed, and the Ministry of Finance and the CRF are notified.
+
+38
+00:04:24,395 --> 00:04:32,385
+The evidence shows the exact source: the Sanctions Screening Procedure, section 2.1, page 1.
+
+39
+00:04:32,435 --> 00:04:36,750
+The check confirms that every statement is supported.
+
+40
+00:04:37,250 --> 00:04:40,959
+A preparer can improve the wording.
+
+41
+00:04:44,152 --> 00:04:48,139
+Anna edits answer 6 and saves it.
+
+42
+00:04:51,331 --> 00:04:56,214
+The original AI draft is kept for the audit trail.
+
+43
+00:04:59,407 --> 00:05:04,524
+Anna cannot approve her own answer. Only approvers can.
+
+44
+00:05:08,417 --> 00:05:13,150
+Question 14 asks for the list of board members.
+
+45
+00:05:16,152 --> 00:05:21,376
+The documents do not contain it, so the system does not guess.
+
+46
+00:05:24,378 --> 00:05:30,882
+It marks the question as 'needs information', and asks for the missing document.
+
+47
+00:05:34,583 --> 00:05:39,978
+Now Marc, the head of compliance, signs in as an approver.
+
+48
+00:05:41,869 --> 00:05:47,392
+He sees the same questionnaire, with Anna's edit waiting for him.
+
+49
+00:05:49,983 --> 00:05:55,357
+He checks the edited answer against its evidence, and approves it.
+
+50
+00:05:57,811 --> 00:06:02,629
+The answer is now locked, with his name and the time.
+
+51
+00:06:05,783 --> 00:06:12,373
+For question 2, he rejects the draft. A rejection always needs a comment.
+
+52
+00:06:17,003 --> 00:06:22,312
+He asks the AI to draft the answer again, using his comment.
+
+53
+00:06:26,943 --> 00:06:33,255
+Because Marc drafted it himself, the four-eyes rule stops him from approving it.
+
+54
+00:06:37,885 --> 00:06:41,253
+Another approver must do it.
+
+55
+00:06:46,583 --> 00:06:51,274
+The administrator manages users and roles.
+
+56
+00:06:53,170 --> 00:06:56,687
+Here are the four demo users.
+
+57
+00:06:59,283 --> 00:07:05,062
+He creates a new user: Lea Martin, a KYC analyst.
+
+58
+00:07:07,695 --> 00:07:14,028
+He enters her user name, her display name, her role, and a first password.
+
+59
+00:07:16,661 --> 00:07:20,584
+She can now sign in as a preparer.
+
+60
+00:07:23,917 --> 00:07:27,605
+Later, Lea becomes an approver.
+
+61
+00:07:31,277 --> 00:07:34,922
+He changes her role and saves.
+
+62
+00:07:38,595 --> 00:07:41,878
+There are now four approvers.
+
+63
+00:07:46,250 --> 00:07:52,647
+Both changes are in the audit trail: who made them, when, and what changed.
+
+64
+00:07:54,848 --> 00:07:58,749
+Every change to a user is traceable.
+
+65
+00:08:01,650 --> 00:08:11,098
+On the Documents page, the administrator can upload the company's own policies, in PDF, Word or Markdown.
+
+66
+00:08:12,633 --> 00:08:19,415
+Earlier approved answers can be added from Excel. Then the index is rebuilt.
+
+67
+00:08:21,650 --> 00:08:28,986
+On the Questionnaire page, a new questionnaire can be uploaded, as Excel or CSV.
+
+68
+00:08:31,793 --> 00:08:35,843
+Any file with a question column works.
+
+69
+00:08:39,350 --> 00:08:43,401
+Back to Marc. An approved answer is locked.
+
+70
+00:08:45,125 --> 00:08:49,197
+To change it, an approver must reopen it.
+
+71
+00:08:50,922 --> 00:08:55,826
+Marc opens answer 6, which he approved earlier.
+
+72
+00:08:58,250 --> 00:09:01,618
+He clicks 'Reopen for changes'.
+
+73
+00:09:06,076 --> 00:09:12,196
+The answer goes back to pending, and the decision buttons are active again.
+
+74
+00:09:16,654 --> 00:09:21,558
+He approves it again. The audit trail keeps both steps.
+
+75
+00:09:26,717 --> 00:09:30,250
+Then he exports the questionnaire to Excel.
+
+76
+00:09:30,750 --> 00:09:33,499
+This is the exported workbook.
+
+77
+00:09:33,549 --> 00:09:39,562
+The first sheet has every answer, with its source, confidence and review status.
+
+78
+00:09:39,612 --> 00:09:43,017
+The second sheet is the audit trail.
+
+79
+00:09:43,517 --> 00:09:50,469
+The audit trail shows every step: the reopen, the new approval, and the user changes.
+
+80
+00:09:52,967 --> 00:09:57,252
+Entries are never edited or deleted.
+
+81
+00:10:00,450 --> 00:10:05,973
+The Evaluation page measures quality against the answer key.
+
+82
+00:10:10,044 --> 00:10:17,764
+First, retrieval: the right section was in the top 5 for all 68 answerable questions.
+
+83
+00:10:21,835 --> 00:10:26,846
+No restricted passage reached a role without access.
+
+84
+00:10:31,617 --> 00:10:36,350
+Then the full test drafts every answer with the AI.
+
+85
+00:10:41,450 --> 00:10:46,909
+97% of the answerable questions were correct.
+
+86
+00:10:52,010 --> 00:10:57,383
+17 of 18 unanswerable questions were flagged.
+
+87
+00:11:03,183 --> 00:11:12,482
+To avoid tuning to one data set, the same test runs on 10 new data sets, with different companies and wording.
+
+88
+00:11:16,804 --> 00:11:22,028
+95% were correct, and nothing restricted leaked.
+
+89
+00:11:27,050 --> 00:11:35,743
+In summary: 97% correct on the loaded set, and 95% on 10 unseen data sets.
+
+90
+00:11:35,793 --> 00:11:38,577
+No restricted content leaked.
+
+91
+00:11:38,627 --> 00:11:46,210
+Data stays on the company's own machine, and access is by role, which supports GDPR.
+
+92
+00:11:46,260 --> 00:11:53,865
+A person reviews every answer, in line with the human-oversight principle of the EU AI Act.
+
+93
+00:11:53,915 --> 00:11:55,583
+Thank you.
+
