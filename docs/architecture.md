@@ -8,6 +8,8 @@ sign-in and audit trail. Everything runs on the company's own machine or server.
 Detailed KYC diagrams: [pipeline](diagrams/kyc-pipeline.png) · [review workflow](diagrams/kyc-review-workflow.png) ·
 [access control](diagrams/kyc-access-control.png). Full KYC write-up: [kyc-solution.md](kyc-solution.md).
 
+Incident diagram: [incident pipeline](diagrams/incident-pipeline.png). Full incident write-up: [incidents-solution.md](incidents-solution.md).
+
 ## Shared components
 
 | Component | Choice | Why |

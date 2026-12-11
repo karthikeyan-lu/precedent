@@ -83,7 +83,7 @@
         <source src="videos/precedent-incidents-demo.mp4" type="video/mp4">
         Your browser cannot play this video. <a href="videos/precedent-incidents-demo.mp4">Download it</a>.
       </video>
-      <p class="note">English narration with subtitles. Transcript: <a href="videos/precedent-incidents-demo.en.srt">precedent-incidents-demo.en.srt</a>.</p>
+      <p class="note">8 minutes, English narration with subtitles. Transcript: <a href="videos/precedent-incidents-demo.en.srt">precedent-incidents-demo.en.srt</a> · Slides: <a href="slides/precedent-incidents-deck.pdf">PDF</a> · Full write-up: <a href="docs/incidents-solution.md">incident solution</a>.</p>
     </div>
     <div class="grid">
       <div class="tile"><b>Plain-language search</b>Describe the symptom or paste an error; typos are corrected against the words in your own tickets.</div>
@@ -103,6 +103,9 @@
       <img src="docs/diagrams/kyc-pipeline.png" alt="KYC ingest and answer pipeline with its controls" style="width:100%;border:1px solid var(--line);border-radius:10px">
     </div>
     <div class="card">
+      <img src="docs/diagrams/incident-pipeline.png" alt="Incident ingest and query pipeline with its controls" style="width:100%;border:1px solid var(--line);border-radius:10px">
+    </div>
+    <div class="card">
       <ol class="steps">
         <li><b>Ingest:</b> approved documents (KYC) or ServiceNow and Jira exports (incidents) are cleaned and split into passages.</li>
         <li><b>Index:</b> hybrid search, by keywords (BM25) and by meaning (bge-small embeddings): PostgreSQL + pgvector for incidents, files and SQLite for KYC.</li>
@@ -111,7 +114,7 @@
         <li><b>Check:</b> citations are validated and a separate check confirms that every statement is supported.</li>
         <li><b>Decide:</b> a person reviews; every step is written to the audit trail.</li>
       </ol>
-      <p class="note">Streamlit UI, FastAPI REST API, Docker deployment. Details: <a href="docs/architecture.md">architecture</a> · <a href="docs/kyc-solution.md">KYC solution (models, prompts, controls)</a> · <a href="docs/diagrams/kyc-review-workflow.png">review workflow</a> · <a href="docs/diagrams/kyc-access-control.png">access control</a>.</p>
+      <p class="note">Streamlit UI, FastAPI REST API, Docker deployment. Details: <a href="docs/architecture.md">architecture</a> · <a href="docs/kyc-solution.md">KYC solution</a> · <a href="docs/incidents-solution.md">incident solution</a> · <a href="docs/diagrams/kyc-review-workflow.png">review workflow</a> · <a href="docs/diagrams/kyc-access-control.png">access control</a>.</p>
     </div>
   </section>
 

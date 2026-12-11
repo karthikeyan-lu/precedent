@@ -1,0 +1,252 @@
+1
+00:00:00,450 --> 00:00:08,314
+When something breaks, engineers search ServiceNow and Jira: has this happened before, and how was it fixed?
+
+2
+00:00:08,364 --> 00:00:14,073
+Keyword search misses tickets that describe the same problem in other words.
+
+3
+00:00:14,123 --> 00:00:18,659
+And many tickets are closed with only the word 'resolved'.
+
+4
+00:00:18,709 --> 00:00:25,719
+Precedent finds the most similar past incidents in about a second, and shows how they were fixed.
+
+5
+00:00:25,769 --> 00:00:32,283
+A short summary cites the ticket numbers, and when nothing similar exists, it says so.
+
+6
+00:00:32,783 --> 00:00:34,906
+Here is how it works.
+
+7
+00:00:34,956 --> 00:00:44,694
+ServiceNow and Jira exports are cleaned, and a local AI model writes a short card for each ticket: problem, cause and fix.
+
+8
+00:00:44,744 --> 00:00:51,176
+Each question is searched by keywords and by meaning, and the best tickets are re-ranked.
+
+9
+00:00:51,226 --> 00:00:59,109
+The tickets appear first. Then a local model writes a short summary from those tickets only, and cites them.
+
+10
+00:00:59,159 --> 00:01:05,883
+Ticket numbers, follow-ups and lists are answered directly from the data, without AI.
+
+11
+00:01:06,383 --> 00:01:11,565
+The same application and sign-in serve both workspaces.
+
+12
+00:01:12,830 --> 00:01:15,985
+I sign in as Anna.
+
+13
+00:01:17,950 --> 00:01:27,001
+The Incidents page shows what is loaded: 102 past incidents, 10 systems and 7 resolver teams.
+
+14
+00:01:27,051 --> 00:01:31,317
+Two thirds of them document how they were fixed.
+
+15
+00:01:31,817 --> 00:01:37,745
+Example problems from the loaded tickets can be asked with one click.
+
+16
+00:01:38,697 --> 00:01:46,331
+Here, a portal memory problem: the answer comes from Jira tickets, with the fix and the team.
+
+17
+00:01:47,983 --> 00:01:56,826
+Now I describe a problem in my own words: a report job failed, and Oracle says invalid username or password.
+
+18
+00:01:56,876 --> 00:02:00,790
+The similar tickets appear in about 1 second.
+
+19
+00:02:00,840 --> 00:02:07,997
+Then the summary gives the fix: refresh the stored credential in the wallet, and run the job again.
+
+20
+00:02:08,047 --> 00:02:14,750
+It cites the ticket, and an AI check confirms the question matches a past incident.
+
+21
+00:02:15,250 --> 00:02:20,999
+Each ticket can be opened: system, team, dates, problem and resolution.
+
+22
+00:02:21,049 --> 00:02:27,224
+The ticket list is the evidence. The summary is only a convenience on top of it.
+
+23
+00:02:27,274 --> 00:02:31,417
+Answers can be rated, to improve the assistant.
+
+24
+00:02:31,917 --> 00:02:36,117
+Typing errors are common during an outage.
+
+25
+00:02:38,064 --> 00:02:44,269
+'Outlok' is corrected to 'outlook', using the words that appear in the tickets.
+
+26
+00:02:46,917 --> 00:02:53,975
+A ticket number gives that exact ticket first: problem, root cause and resolution.
+
+27
+00:02:54,735 --> 00:03:01,623
+Related incidents follow. No AI is needed here, so nothing can be invented.
+
+28
+00:03:03,083 --> 00:03:07,881
+This ticket was closed without a documented fix.
+
+29
+00:03:09,739 --> 00:03:16,691
+The assistant says so clearly, and points to related tickets that do document one.
+
+30
+00:03:19,250 --> 00:03:24,026
+A new problem: print jobs are stuck on the second floor.
+
+31
+00:03:26,568 --> 00:03:31,600
+The fix is to restart the spooler and purge the queue.
+
+32
+00:03:34,143 --> 00:03:41,393
+Then I ask: tell me about the second one. The assistant opens the second ticket of the list.
+
+33
+00:03:43,936 --> 00:03:47,688
+And: who fixed it? The Service Desk.
+
+34
+00:03:50,230 --> 00:03:55,241
+Follow-ups are resolved by rules, so they are predictable.
+
+35
+00:03:58,483 --> 00:04:03,174
+A ticket that is still open can be pasted too.
+
+36
+00:04:04,411 --> 00:04:15,779
+Its own description is searched: a VPN login fails after a phone change, and the past fix is to reset the MFA registration.
+
+37
+00:04:17,717 --> 00:04:23,751
+This open ticket only says 'Not working. Please check, urgent.'
+
+38
+00:04:24,179 --> 00:04:32,389
+Nothing is confirmed as the same problem, so the assistant asks for the error message or the system name.
+
+39
+00:04:33,517 --> 00:04:41,599
+How do I request VPN access for a new joiner? This is a service request, not an incident.
+
+40
+00:04:42,371 --> 00:04:47,445
+The assistant recognises it, and does not present a fix.
+
+41
+00:04:48,917 --> 00:04:57,362
+And for a problem that has never happened, like a broken coffee machine, it says that nothing similar was found.
+
+42
+00:05:02,783 --> 00:05:07,879
+List requests are answered from filters, without AI.
+
+43
+00:05:10,151 --> 00:05:19,812
+High priority incidents in 2026: 13 tickets, the newest first, with a breakdown by system.
+
+44
+00:05:22,783 --> 00:05:30,695
+The sidebar filters narrow any search: priority, team, system, source tool and closing period.
+
+45
+00:05:34,218 --> 00:05:40,636
+Here I select priorities 1 and 2, and describe a portal login problem.
+
+46
+00:05:44,159 --> 00:05:50,769
+The answer says which filter was used: searching within priority P1–P2.
+
+47
+00:05:54,292 --> 00:05:58,961
+The number of tickets to show can also be changed.
+
+48
+00:06:03,183 --> 00:06:06,935
+The AI summary can be switched off.
+
+49
+00:06:08,075 --> 00:06:13,214
+The similar tickets still appear in less than 0.5 seconds.
+
+50
+00:06:14,353 --> 00:06:19,044
+The evidence never depends on the language model.
+
+51
+00:06:20,883 --> 00:06:30,971
+The assistant can also describe what it knows: 102 incidents, from ServiceNow and Jira, and the period they cover.
+
+52
+00:06:35,517 --> 00:06:39,567
+Loading data is for administrators.
+
+53
+00:06:40,157 --> 00:06:49,520
+On the Incident data page, ServiceNow and Jira exports are uploaded as CSV, Excel or ZIP files.
+
+54
+00:06:50,110 --> 00:06:54,160
+Every export is checked before it is saved.
+
+55
+00:06:55,450 --> 00:07:00,141
+Then the data set is loaded into the assistant.
+
+56
+00:07:04,161 --> 00:07:11,625
+The AI can write a ticket card for each ticket, or a faster rule-based card can be used.
+
+57
+00:07:15,646 --> 00:07:20,614
+The data loaded before is archived, never deleted.
+
+58
+00:07:24,635 --> 00:07:35,363
+The log shows the ticket cards, the embeddings, and the index in PostgreSQL. Tickets seen before are reused, so this took seconds.
+
+59
+00:07:40,083 --> 00:07:48,350
+In summary: on the test questions, the right past incident was in the top 5 95% of the time.
+
+60
+00:07:48,400 --> 00:07:52,336
+No answer cited a ticket that was not found.
+
+61
+00:07:52,386 --> 00:07:58,434
+Tickets appear in about 0.1 seconds, and the full answer in a few seconds.
+
+62
+00:07:58,484 --> 00:08:07,498
+Everything runs on the company's own machine, and the data is synthetic. A pilot on real tickets is the next step.
+
+63
+00:08:07,548 --> 00:08:09,217
+Thank you.
+
