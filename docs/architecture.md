@@ -3,15 +3,10 @@
 Precedent is one application with two workspaces that share the same search engine, local models,
 sign-in and audit trail. Everything runs on the company's own machine or server.
 
-```
-Sources                         Index                         Answer                       People
--------                         -----                         ------                       ------
-Approved policies (PDF/DOCX) -> passages per numbered      -> role filter                -> review: approve /
-Approved answers (XLSX)         section                      -> hybrid search               edit / reject
-ServiceNow / Jira exports    -> ticket cards (symptom,      -> cross-encoder re-rank      -> audit trail
-                                cause, fix)                  -> local LLM draft + cites    -> Excel export
-                             -> BM25 + vectors (pgvector)   -> citation + grounding check
-```
+![System overview](diagrams/system-overview.png)
+
+Detailed KYC diagrams: [pipeline](diagrams/kyc-pipeline.png) · [review workflow](diagrams/kyc-review-workflow.png) ·
+[access control](diagrams/kyc-access-control.png). Full KYC write-up: [kyc-solution.md](kyc-solution.md).
 
 ## Shared components
 
@@ -20,16 +15,16 @@ ServiceNow / Jira exports    -> ticket cards (symptom,      -> cross-encoder re-
 | Keyword search | BM25 | Exact codes, error numbers and names |
 | Semantic search | `BAAI/bge-small-en-v1.5` | Small, fast, strong English retrieval on a CPU |
 | Fusion and re-ranking | reciprocal rank fusion, then `cross-encoder/ms-marco-MiniLM-L-6-v2` | Reads question and passage together; keeps the best candidates |
-| Language model | `qwen2.5` (7B for KYC drafting and checking) via Ollama | Runs locally; no data leaves the company |
-| Store | PostgreSQL + pgvector (or files) | One database for passages, vectors and metadata |
-| UI / API | Streamlit / FastAPI | Simple to run on-premise; REST API for integration |
-| Deployment | Docker Compose | UI, API, database and indexer as containers |
+| Language model | `qwen2.5:7b` via Ollama (drafting, checking, incident summaries) | Runs locally; no data leaves the company |
+| Stores | Incidents: PostgreSQL + pgvector. KYC: index as files (NumPy vectors + JSON), questionnaires, reviews and audit in SQLite | pgvector scales the larger ticket history; the KYC document set is small and the review data needs simple transactions |
+| UI / API | Streamlit / FastAPI | Simple to run on-premise; the REST API exposes incident search (KYC is used through the UI) |
+| Deployment | Docker Compose | UI, API, database and the incident indexer as containers; the KYC index is rebuilt from the UI |
 
 ## KYC questionnaire automation
 
 1. **Ingest.** Each approved document is read page by page and split at its numbered sections. Each
-   passage keeps its document, version, section, heading path, page and classification (public,
-   internal, restricted). Earlier approved answers are indexed as a source too.
+   passage keeps its document, version, section, heading path, page and classification (Public,
+   Internal, Confidential, Restricted). Earlier approved answers are indexed as a source too.
 2. **Retrieve.** For each question, passages the user's role may not see are removed **before** the
    search. The top 20 candidates are re-ranked and the best 5 are kept.
 3. **Evidence gate.** If no passage is relevant enough, the model is not called and the question is

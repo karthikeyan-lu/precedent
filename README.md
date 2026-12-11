@@ -17,10 +17,10 @@ All companies, people, tickets and documents shown are **synthetic and fictional
 
 ## Demo videos
 
-| Workspace | Video | Transcript |
-|---|---|---|
-| KYC questionnaire automation | [videos/precedent-kyc-demo.mp4](videos/precedent-kyc-demo.mp4) | [.srt](videos/precedent-kyc-demo.en.srt) |
-| Incident history | [videos/precedent-incidents-demo.mp4](videos/precedent-incidents-demo.mp4) | [.srt](videos/precedent-incidents-demo.en.srt) |
+| Workspace | Video | Transcript | Slides | Write-up |
+|---|---|---|---|---|
+| KYC questionnaire automation | [video](videos/precedent-kyc-demo.mp4) | [.srt](videos/precedent-kyc-demo.en.srt) | [PDF](slides/precedent-kyc-deck.pdf) | [kyc-solution.md](docs/kyc-solution.md) |
+| Incident history | [video](videos/precedent-incidents-demo.mp4) | [.srt](videos/precedent-incidents-demo.en.srt) | | |
 
 ## Contents
 
@@ -29,7 +29,9 @@ index.html          demo site (GitHub Pages)
 videos/             demo videos and English transcripts
 assets/             video posters
 docs/
+  kyc-solution.md   KYC: architecture, model choice, prompts, controls, workflow, limits
   architecture.md   how both workspaces work
+  diagrams/         system overview, KYC pipeline, review workflow, access control (SVG + PNG)
   kyc-results.md    KYC evaluation results
   incidents-results.md  incident search evaluation results
   responsible-ai.md security, GDPR and EU AI Act notes

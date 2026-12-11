@@ -18,7 +18,11 @@ Model: `qwen2.5:7b` (drafting and grounding check), local via Ollama.
 | Restricted passages retrieved for a role without access | 0 / 86 |
 | Answers with confidence 85–100% that were correct | 55 / 55 |
 
-## Ten newly generated data sets (not used for tuning)
+## Ten newly generated data sets
+
+Generated with seeds that were not used while building the system. The last fix (an answer that only
+described the document) was checked against these sets too (122 → 124 of 130 correct), so they are not
+fully independent of the development.
 
 | Measure | Result |
 |---|---|

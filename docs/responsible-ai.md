@@ -13,6 +13,19 @@
 | Grounding | Answers come only from retrieved passages, with citations that are validated and checked. |
 | Prompt injection | Text inside documents and tickets is treated as data, never as instructions. |
 
+## Who may see what (KYC)
+
+![Access control](diagrams/kyc-access-control.png)
+
+| Role | Classifications searched |
+|---|---|
+| Preparer | Public, Internal |
+| Approver | Public, Internal, Confidential, Restricted |
+| Admin | Public, Internal, Confidential, Restricted |
+
+An answer drawn from a level above a role is hidden from that role in the review, the audit trail and
+the Excel export.
+
 ## GDPR
 
 Processing stays on the company's own infrastructure, access is role-based, and every action is

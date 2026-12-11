@@ -64,7 +64,7 @@
         <source src="videos/precedent-kyc-demo.mp4" type="video/mp4">
         Your browser cannot play this video. <a href="videos/precedent-kyc-demo.mp4">Download it</a>.
       </video>
-      <p class="note">12 minutes, English narration with subtitles. Transcript: <a href="videos/precedent-kyc-demo.en.srt">precedent-kyc-demo.en.srt</a>.</p>
+      <p class="note">12 minutes, English narration with subtitles. Transcript: <a href="videos/precedent-kyc-demo.en.srt">precedent-kyc-demo.en.srt</a> · Slides: <a href="slides/precedent-kyc-deck.pdf">PDF</a> · Full write-up: <a href="docs/kyc-solution.md">KYC solution</a>.</p>
     </div>
     <div class="grid">
       <div class="tile"><b>Draft with sources</b>All 15 questions drafted in about 70 seconds; each answer shows its source passage with the matching words highlighted.</div>
@@ -97,15 +97,21 @@
     <div class="kicker">Architecture</div>
     <h2>How it works</h2>
     <div class="card">
+      <img src="docs/diagrams/system-overview.png" alt="System overview: browser, Docker services, data stores and local AI models, all on-premise" style="width:100%;border:1px solid var(--line);border-radius:10px">
+    </div>
+    <div class="card">
+      <img src="docs/diagrams/kyc-pipeline.png" alt="KYC ingest and answer pipeline with its controls" style="width:100%;border:1px solid var(--line);border-radius:10px">
+    </div>
+    <div class="card">
       <ol class="steps">
         <li><b>Ingest:</b> approved documents (KYC) or ServiceNow and Jira exports (incidents) are cleaned and split into passages.</li>
-        <li><b>Index:</b> hybrid search, by keywords (BM25) and by meaning (bge-small embeddings), stored in PostgreSQL with pgvector.</li>
+        <li><b>Index:</b> hybrid search, by keywords (BM25) and by meaning (bge-small embeddings): PostgreSQL + pgvector for incidents, files and SQLite for KYC.</li>
         <li><b>Retrieve:</b> role-based filtering first, then a cross-encoder re-ranks the candidates and keeps the best.</li>
         <li><b>Draft:</b> a local model (qwen2.5 via Ollama) writes the answer only from the retrieved passages, with citations.</li>
         <li><b>Check:</b> citations are validated and a separate check confirms that every statement is supported.</li>
         <li><b>Decide:</b> a person reviews; every step is written to the audit trail.</li>
       </ol>
-      <p class="note">Streamlit UI, FastAPI REST API, Docker deployment. Details: <a href="docs/architecture.md">docs/architecture.md</a>.</p>
+      <p class="note">Streamlit UI, FastAPI REST API, Docker deployment. Details: <a href="docs/architecture.md">architecture</a> · <a href="docs/kyc-solution.md">KYC solution (models, prompts, controls)</a> · <a href="docs/diagrams/kyc-review-workflow.png">review workflow</a> · <a href="docs/diagrams/kyc-access-control.png">access control</a>.</p>
     </div>
   </section>
 
